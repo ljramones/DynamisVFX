@@ -22,7 +22,7 @@
         <dependency>
             <groupId>org.dynamisengine</groupId>
             <artifactId>vectrix</artifactId>
-            <version>2.0.0</version>
+            <version>${vectrix.version}</version>
         </dependency>
         <dependency>
             <groupId>com.cognitivedynamics</groupId>

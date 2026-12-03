@@ -9,6 +9,7 @@ import org.dynamisengine.vfx.vulkan.shader.VfxMeshFragmentShaderSource;
 import org.dynamisengine.vfx.vulkan.shader.VfxMeshVertexShaderSource;
 
 import java.util.Objects;
+import org.dynamisengine.vectrix.core.Vector3f;
 
 public final class VulkanVfxMeshRenderer {
     public static final int VERTEX_STRIDE_BYTES = 32;
@@ -166,13 +167,12 @@ public final class VulkanVfxMeshRenderer {
         if (lightDir == null || lightDir.length < 3) {
             return new float[] {0f, -1f, 0f};
         }
-        float x = lightDir[0];
-        float y = lightDir[1];
-        float z = lightDir[2];
-        float len = (float) Math.sqrt((x * x) + (y * y) + (z * z));
-        if (len <= 1e-6f) {
+        Vector3f direction = new Vector3f(lightDir[0], lightDir[1], lightDir[2]);
+        float length = direction.length();
+        if (length <= 1e-6f) {
             return new float[] {0f, -1f, 0f};
         }
-        return new float[] {x / len, y / len, z / len};
+        direction.div(length);
+        return new float[] {direction.x, direction.y, direction.z};
     }
 }
