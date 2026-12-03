@@ -15,6 +15,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.dynamisengine</groupId>
+            <artifactId>vectrix</artifactId>
+            <version>${vectrix.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.dynamisengine.vfx</groupId>
             <artifactId>dynamisvfx-api</artifactId>
             <version>${project.version}</version>

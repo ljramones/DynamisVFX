@@ -1,4 +1,5 @@
 module org.dynamisengine.vfx.vulkan {
+    requires org.dynamisengine.vectrix;
     requires org.dynamisengine.vfx.api;
     requires org.dynamisengine.vfx.core;
     requires org.dynamisengine.gpu.api;
