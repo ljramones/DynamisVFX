@@ -1,0 +1,34 @@
+name: Maven verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Install Vectrix 4.1.0
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=vectrix-4.1.0-maven.zip
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/ljramones/vectrix/releases/download/v4.1.0/$archive"
+          echo "ec7321e0e8c98859a84167aec7307f6880d1246f1b096841cee627be6c47abc8  $archive" | shasum -a 256 -c -
+          unzip -qo "$archive"
+          sh vectrix-4.1.0/install.sh
+      - name: Check out FastNoiseLite Nouveau 1.2.0
+        uses: actions/checkout@v4
+        with:
+          repository: ljramones/fastnoiselitenouveau
+          ref: 9c9fa57c782d6d665142433087d63144f9ba9222
+          path: .ci/fastnoiselitenouveau
+          persist-credentials: false
+      - name: Install FastNoiseLite Nouveau 1.2.0
+        run: mvn -B -ntp -f .ci/fastnoiselitenouveau/pom.xml -pl noisegen-lib -am -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dgpg.skip=true install
+      - name: Verify the full reactor
+        run: mvn -B -ntp clean verify
