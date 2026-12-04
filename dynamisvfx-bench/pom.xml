@@ -37,7 +37,7 @@
         <dependency>
             <groupId>org.dynamisengine</groupId>
             <artifactId>dynamis-gpu-test</artifactId>
-            <version>1.0.1</version>
+            <version>${dynamisgpu.version}</version>
         </dependency>
         <dependency>
             <groupId>org.openjdk.jmh</groupId>

@@ -27,7 +27,7 @@
         <dependency>
             <groupId>org.dynamisengine</groupId>
             <artifactId>dynamis-gpu-test</artifactId>
-            <version>1.0.1</version>
+            <version>${dynamisgpu.version}</version>
         </dependency>
         <!-- The GPU test module exposes JUnit's API in its module descriptor. -->
         <dependency>
