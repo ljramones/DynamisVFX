@@ -1,5 +1,7 @@
 package org.dynamisengine.vfx.vulkan;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -62,10 +64,13 @@ class VfxGpuCommandAdapterSeamTest {
         }
 
         @Override
-        public float[] frustumPlanes() {
-            float[] planes = new float[24];
-            for (int i = 0; i < planes.length; i++) {
-                planes[i] = i + 0.25f;
+        public FrustumPlanes frustumPlanes() {
+            FrustumPlanes planes = new FrustumPlanes();
+            for (int i = 0; i < FrustumPlanes.COUNT; i++) {
+                planes.x[i] = 4 * i + 0.25f;
+                planes.y[i] = 4 * i + 1.25f;
+                planes.z[i] = 4 * i + 2.25f;
+                planes.w[i] = 4 * i + 3.25f;
             }
             return planes;
         }

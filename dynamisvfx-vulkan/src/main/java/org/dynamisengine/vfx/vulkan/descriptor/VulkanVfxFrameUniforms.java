@@ -1,5 +1,7 @@
 package org.dynamisengine.vfx.vulkan.descriptor;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+
 import org.dynamisengine.vfx.api.VfxFrameContext;
 
 import java.nio.ByteBuffer;
@@ -10,8 +12,6 @@ import java.util.Objects;
 public final class VulkanVfxFrameUniforms {
     public static final int SIZE_BYTES = 256;
     private static final int MATRIX_FLOATS = 16;
-    private static final int FRUSTUM_PLANES = 6;
-    private static final int PLANE_FLOATS = 4;
 
     private VulkanVfxFrameUniforms() {
     }
@@ -58,10 +58,13 @@ public final class VulkanVfxFrameUniforms {
         }
     }
 
-    private static void putFrustumPlanes(ByteBuffer buf, float[] planes) {
-        float[] src = normalizeArray(planes, FRUSTUM_PLANES * PLANE_FLOATS);
-        for (float value : src) {
-            buf.putFloat(value);
+    private static void putFrustumPlanes(ByteBuffer buf, FrustumPlanes planes) {
+        for (int i = 0; i < FrustumPlanes.COUNT; i++) {
+            if (planes == null) {
+                buf.putLong(0L).putLong(0L);
+            } else {
+                buf.putFloat(planes.x[i]).putFloat(planes.y[i]).putFloat(planes.z[i]).putFloat(planes.w[i]);
+            }
         }
     }
 

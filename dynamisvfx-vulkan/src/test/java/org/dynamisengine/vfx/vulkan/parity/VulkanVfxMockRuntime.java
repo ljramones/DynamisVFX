@@ -1,5 +1,8 @@
 package org.dynamisengine.vfx.vulkan.parity;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+import org.dynamisengine.vectrix.core.Matrix4f;
+
 import org.dynamisengine.vfx.api.EmissionRateDescriptor;
 import org.dynamisengine.vfx.api.ParticleEmitterDescriptor;
 import org.dynamisengine.vfx.api.RendererDescriptor;
@@ -138,14 +141,7 @@ public final class VulkanVfxMockRuntime {
         VulkanVfxDescriptorSetLayout layout = VulkanVfxDescriptorSetLayout.create(1L);
         VulkanVfxCullCompactStage cullStage = VulkanVfxCullCompactStage.create(1L, layout);
 
-        float[] permissiveFrustum = new float[] {
-            1f, 0f, 0f, 10000f,
-            -1f, 0f, 0f, 10000f,
-            0f, 1f, 0f, 10000f,
-            0f, -1f, 0f, 10000f,
-            0f, 0f, 1f, 10000f,
-            0f, 0f, -1f, 10000f
-        };
+        var permissiveFrustum = new FrustumPlanes().set(new Matrix4f().scaling(0.0001f));
 
         int drawCount = cullStage.dispatchWithMockAliveCount(1L, alive[0], false, permissiveFrustum);
         cullStage.destroy(1L);

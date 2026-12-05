@@ -1,5 +1,7 @@
 package org.dynamisengine.vfx.vulkan.compute;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+
 import org.dynamisengine.vfx.vulkan.descriptor.VulkanVfxDescriptorSetLayout;
 import org.dynamisengine.vfx.vulkan.descriptor.VulkanVfxDescriptorSets;
 import org.dynamisengine.vfx.vulkan.indirect.VulkanVfxIndirectWriter;
@@ -54,14 +56,14 @@ public final class VulkanVfxCullCompactStage {
         long set0,
         int frameIndex,
         boolean useSortedIndices,
-        float[] frustumPlanes6x4
+        FrustumPlanes frustumPlanes
     ) {
         if (commandBuffer == 0L) {
             throw new IllegalArgumentException("commandBuffer must be non-zero");
         }
         Objects.requireNonNull(resources, "resources");
         Objects.requireNonNull(descriptorSets, "descriptorSets");
-        validateFrustum(frustumPlanes6x4);
+        Objects.requireNonNull(frustumPlanes, "frustumPlanes");
 
         VulkanVfxIndirectWriter.resetIndirectCommand(commandBuffer, resources);
 
@@ -86,12 +88,12 @@ public final class VulkanVfxCullCompactStage {
         long commandBuffer,
         int aliveCount,
         boolean useSortedIndices,
-        float[] frustumPlanes6x4
+        FrustumPlanes frustumPlanes
     ) {
         if (commandBuffer == 0L) {
             throw new IllegalArgumentException("commandBuffer must be non-zero");
         }
-        validateFrustum(frustumPlanes6x4);
+        Objects.requireNonNull(frustumPlanes, "frustumPlanes");
         if (aliveCount < 0) {
             throw new IllegalArgumentException("aliveCount must be >= 0");
         }
@@ -142,11 +144,5 @@ public final class VulkanVfxCullCompactStage {
 
     public long lastBoundSet3() {
         return lastBoundSet3;
-    }
-
-    private static void validateFrustum(float[] frustumPlanes6x4) {
-        if (frustumPlanes6x4 == null || frustumPlanes6x4.length != 24) {
-            throw new IllegalArgumentException("frustumPlanes6x4 must contain exactly 24 floats");
-        }
     }
 }
