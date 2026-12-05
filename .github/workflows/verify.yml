@@ -49,15 +49,15 @@ jobs:
           echo "ec7321e0e8c98859a84167aec7307f6880d1246f1b096841cee627be6c47abc8  $archive" | shasum -a 256 -c -
           unzip -qo "$archive"
           sh vectrix-4.1.0/install.sh
-      - name: Install DynamisGPU 1.16.0
+      - name: Install DynamisGPU 1.17.0
         shell: bash
         run: |
           cd "$RUNNER_TEMP"
-          archive=dynamisgpu-1.16.0-maven.zip
-          curl -fsSL --retry 3 -o "$archive" "https://github.com/ljramones/DynamicGPU/releases/download/v1.16.0/$archive"
-          echo "30ec8fa77d30ae0abf53fe519328ff6b2db92cab90d3a3dd471dbd5668724c64  $archive" | shasum -a 256 -c -
+          archive=dynamisgpu-1.17.0-maven.zip
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/ljramones/DynamicGPU/releases/download/v1.17.0/$archive"
+          echo "3a036b2a05304f46b6f7343182e62f55b81fbfc849b9971469a24aea10b49804  $archive" | shasum -a 256 -c -
           unzip -qo "$archive"
-          sh dynamisgpu-1.16.0/install.sh
+          sh dynamisgpu-1.17.0/install.sh
       - name: Install FastNoiseLite Nouveau 1.2.0
         run: scripts/ci-fastnoise.sh
       - name: Verify the full reactor
