@@ -1,5 +1,7 @@
 package org.dynamisengine.vfx.test.mock;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+
 import org.dynamisengine.vfx.api.VfxFrameContext;
 
 import java.util.Arrays;
@@ -8,7 +10,7 @@ public final class MockVfxFrameContext implements VfxFrameContext {
     private long commandBuffer;
     private float[] cameraView = identity();
     private float[] cameraProjection = identity();
-    private float[] frustumPlanes = new float[24];
+    private FrustumPlanes frustumPlanes = new FrustumPlanes();
     private long frameIndex;
 
     @Override
@@ -42,12 +44,12 @@ public final class MockVfxFrameContext implements VfxFrameContext {
     }
 
     @Override
-    public float[] frustumPlanes() {
-        return Arrays.copyOf(frustumPlanes, frustumPlanes.length);
+    public FrustumPlanes frustumPlanes() {
+        return copyPlanes(frustumPlanes);
     }
 
-    public MockVfxFrameContext frustumPlanes(float[] value) {
-        this.frustumPlanes = Arrays.copyOf(value, value.length);
+    public MockVfxFrameContext frustumPlanes(FrustumPlanes value) {
+        this.frustumPlanes = copyPlanes(value);
         return this;
     }
 
@@ -59,6 +61,15 @@ public final class MockVfxFrameContext implements VfxFrameContext {
     public MockVfxFrameContext frameIndex(long value) {
         this.frameIndex = value;
         return this;
+    }
+
+    private static FrustumPlanes copyPlanes(FrustumPlanes source) {
+        FrustumPlanes copy = new FrustumPlanes();
+        System.arraycopy(source.x, 0, copy.x, 0, FrustumPlanes.COUNT);
+        System.arraycopy(source.y, 0, copy.y, 0, FrustumPlanes.COUNT);
+        System.arraycopy(source.z, 0, copy.z, 0, FrustumPlanes.COUNT);
+        System.arraycopy(source.w, 0, copy.w, 0, FrustumPlanes.COUNT);
+        return copy;
     }
 
     private static float[] identity() {

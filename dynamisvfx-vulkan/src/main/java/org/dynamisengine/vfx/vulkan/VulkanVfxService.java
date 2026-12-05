@@ -1,5 +1,7 @@
 package org.dynamisengine.vfx.vulkan;
 
+import org.dynamisengine.vectrix.geometry.FrustumPlanes;
+
 import org.dynamisengine.vfx.api.VfxIndirectCommandSink;
 import org.dynamisengine.gpu.vulkan.memory.VulkanBufferOps;
 import org.dynamisengine.gpu.vulkan.memory.VulkanImageOps;
@@ -113,7 +115,10 @@ public final class VulkanVfxService implements VfxService {
         long set0 = 1L; // Per-frame shared set placeholder until frame-set allocator is wired.
         long frameIndexLong = ctx.frameIndex();
         int frameIndex = (int) frameIndexLong;
-        float[] frustum = normalizeFrustum(ctx.frustumPlanes());
+        FrustumPlanes frustum = ctx.frustumPlanes();
+        if (frustum == null) {
+            frustum = new FrustumPlanes();
+        }
         float[] cameraPos = extractCameraPos(ctx.cameraView());
         processDebrisReadback(frameIndexLong);
 
@@ -385,15 +390,6 @@ public final class VulkanVfxService implements VfxService {
             return DEFAULT_TRANSFORM.clone();
         }
         return transform.clone();
-    }
-
-    private static float[] normalizeFrustum(float[] planes) {
-        float[] out = new float[24];
-        if (planes == null) {
-            return out;
-        }
-        System.arraycopy(planes, 0, out, 0, Math.min(24, planes.length));
-        return out;
     }
 
     private static float[] extractCameraPos(float[] viewMatrix) {

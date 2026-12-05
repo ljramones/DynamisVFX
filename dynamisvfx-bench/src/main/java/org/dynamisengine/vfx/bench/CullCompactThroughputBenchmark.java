@@ -1,5 +1,8 @@
 package org.dynamisengine.vfx.bench;
 
+import org.dynamisengine.vectrix.geometry.FrustumIntersection;
+import org.dynamisengine.vectrix.core.Matrix4f;
+
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -25,24 +28,12 @@ public class CullCompactThroughputBenchmark {
     @Param({"1024", "16384", "65536"})
     public int particleCount;
 
-    private float[] frustumPlanes;
+    private FrustumIntersection frustum;
     private float[] positions;
 
     @Setup
     public void setup() {
-        frustumPlanes = new float[24];
-        frustumPlanes[0] = 1.0f;
-        frustumPlanes[3] = 80.0f;
-        frustumPlanes[4] = -1.0f;
-        frustumPlanes[7] = 80.0f;
-        frustumPlanes[9] = 1.0f;
-        frustumPlanes[11] = 80.0f;
-        frustumPlanes[13] = -1.0f;
-        frustumPlanes[15] = 80.0f;
-        frustumPlanes[18] = 1.0f;
-        frustumPlanes[19] = 0.1f;
-        frustumPlanes[22] = -1.0f;
-        frustumPlanes[23] = 120.0f;
+        frustum = new FrustumIntersection(new Matrix4f().setOrthoLH(-80f, 80f, -80f, 80f, -0.1f, 120f));
 
         positions = new float[particleCount * 3];
         Random rng = new Random(99L);
@@ -56,21 +47,10 @@ public class CullCompactThroughputBenchmark {
         int visible = 0;
         for (int i = 0; i < particleCount; i++) {
             int base = i * 3;
-            if (frustumTestSphere(positions[base], positions[base + 1], positions[base + 2], 0.1f, frustumPlanes)) {
+            if (frustum.testSphere(positions[base], positions[base + 1], positions[base + 2], 0.1f)) {
                 visible++;
             }
         }
         return visible;
-    }
-
-    private static boolean frustumTestSphere(float x, float y, float z, float r, float[] planes) {
-        for (int i = 0; i < 6; i++) {
-            int p = i * 4;
-            float d = planes[p] * x + planes[p + 1] * y + planes[p + 2] * z + planes[p + 3];
-            if (d < -r) {
-                return false;
-            }
-        }
-        return true;
     }
 }

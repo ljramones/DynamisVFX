@@ -16,6 +16,11 @@
     <dependencies>
         <dependency>
             <groupId>org.dynamisengine</groupId>
+            <artifactId>vectrix-core</artifactId>
+            <version>${vectrix.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.dynamisengine</groupId>
             <artifactId>dynamis-gpu-api</artifactId>
             <version>${dynamisgpu.version}</version>
         </dependency>
